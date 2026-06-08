@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haspatal-Vai | AI Healthcare Assistant</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <img src="assets/haspatal-vai-logo.svg" alt="Haspatal-Vai logo" />
+          <div>
+            <strong>হাসপাতাল-ভাই</strong>
+            <span>Bangladesh health guide</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="consultation">Consult</button>
+          <button class="nav-item" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="finder">Hospital Finder</button>
+          <button class="nav-item" data-view="women">Female Health</button>
+          <button class="nav-item" data-view="child">Child Care</button>
+          <button class="nav-item" data-view="elderly">Elderly Care</button>
+          <button class="nav-item" data-view="mental">Mental Health</button>
+          <button class="nav-item" data-view="tools">Health Tools</button>
+        </nav>
+
+        <div class="sidebar-card emergency-mini">
+          <span>Emergency</span>
+          <button id="quickEmergencyBtn" class="danger-btn">Activate</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Professional first-aid guidance</p>
+            <h1>AI medical interview in Bangla</h1>
+          </div>
+          <div class="top-actions">
+            <select id="languageSelect" aria-label="Language">
+              <option value="bn">Bangla</option>
+              <option value="en">English</option>
+              <option value="banglish">Banglish</option>
+            </select>
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+            <button class="profile-chip" data-open-modal="profileModal">
+              <span id="profileAvatar">A</span>
+              <span id="profileNameTop">Guest</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="emergencyBanner" class="emergency-banner hidden" aria-live="assertive">
+          <div>
+            <strong>Emergency Mode Activated</strong>
+            <p>গুরুতর লক্ষণ পাওয়া গেছে। এখনই নিকটস্থ হাসপাতাল বা জরুরি সেবার সাথে যোগাযোগ করুন।</p>
+          </div>
+          <div class="banner-actions">
+            <a class="danger-btn" href="tel:999">Call 999</a>
+            <button id="showEmergencyGuide" class="ghost-btn">Emergency Guide</button>
+          </div>
+        </section>
+
+        <section id="consultation" class="view active-view">
+          <div class="consult-grid">
+            <section class="panel consultation-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Smart interview</p>
+                  <h2>আপনার সমস্যাটা বলুন</h2>
+                </div>
+                <button id="voiceBtn" class="ghost-btn">Voice</button>
+              </div>
+
+              <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+              <div class="symptom-strip" id="symptomCards"></div>
+
+              <form id="chatForm" class="chat-form">
+                <input
+                  id="chatInput"
+                  type="text"
+                  placeholder="যেমন: আমার জ্বর, কাশি, মাথা ব্যথা..."
+                  autocomplete="off"
+                />
+                <button type="submit">Send</button>
+              </form>
+            </section>
+
+            <aside class="panel summary-panel">
+              <div class="panel-header compact">
+                <h2>Assessment Summary</h2>
+                <button id="resetConsultation" class="ghost-btn">Reset</button>
+              </div>
+              <div id="assessmentSummary" class="assessment-list"></div>
+              <button id="saveConsultation" class="primary-btn wide">Save to History</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="dashboard" class="view">
+          <div class="dashboard-grid">
+            <section class="panel profile-panel">
+              <div class="panel-header">
+                <h2>User Profile</h2>
+                <button class="ghost-btn" data-open-modal="profileModal">Edit</button>
+              </div>
+              <div id="profileCard" class="profile-card"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Emergency Contacts</h2>
+                <button id="addContactBtn" class="ghost-btn">Add</button>
+              </div>
+              <div id="contactList" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Medicine Reminders</h2>
+                <button id="addReminderBtn" class="ghost-btn">Add</button>
+              </div>
+              <div id="reminderList" class="stack-list"></div>
+            </section>
+
+            <section class="panel history-panel">
+              <div class="panel-header">
+                <h2>Health History Timeline</h2>
+                <button id="clearHistoryBtn" class="ghost-btn">Clear</button>
+              </div>
+              <div id="historyList" class="timeline"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="finder" class="view">
+          <div class="finder-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Free location support</p>
+                  <h2>Nearby hospitals and doctors</h2>
+                </div>
+              </div>
+              <form id="locationForm" class="finder-form">
+                <input id="locationInput" type="text" placeholder="Dhaka, Chattogram, Sylhet..." />
+                <select id="departmentSelect" aria-label="Department"></select>
+                <button type="submit">Search</button>
+              </form>
+              <button id="useMyLocationBtn" class="ghost-btn wide">Use my current location</button>
+              <div id="finderStatus" class="muted-note"></div>
+            </section>
+            <section class="panel finder-results">
+              <h2>Results</h2>
+              <div id="hospitalResults" class="result-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="women" class="view special-view"></section>
+        <section id="child" class="view special-view"></section>
+        <section id="elderly" class="view special-view"></section>
+        <section id="mental" class="view special-view"></section>
+
+        <section id="tools" class="view">
+          <div class="tools-grid">
+            <section class="panel">
+              <h2>BMI Calculator</h2>
+              <form id="bmiForm" class="tool-form">
+                <input id="heightInput" type="number" min="50" placeholder="Height in cm" />
+                <input id="weightInput" type="number" min="10" placeholder="Weight in kg" />
+                <button type="submit">Calculate</button>
+              </form>
+              <div id="bmiResult" class="result-box"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Health Risk Score</h2>
+              <form id="riskForm" class="tool-form">
+                <input id="riskAge" type="number" min="1" placeholder="Age" />
+                <select id="smokingStatus">
+                  <option value="no">Non-smoker</option>
+                  <option value="yes">Smoker</option>
+                </select>
+                <select id="exerciseHabit">
+                  <option value="regular">Regular exercise</option>
+                  <option value="sometimes">Sometimes</option>
+                  <option value="none">No exercise</option>
+                </select>
+                <button type="submit">Generate Score</button>
+              </form>
+              <div id="riskResult" class="result-box"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Water Intake Tracker</h2>
+              <div class="water-meter">
+                <div id="waterFill"></div>
+              </div>
+              <p id="waterText" class="muted-note"></p>
+              <button id="addWaterBtn" class="primary-btn wide">Add 250 ml</button>
+            </section>
+
+            <section class="panel">
+              <h2>Medicine Information</h2>
+              <form id="medicineForm" class="tool-form">
+                <input id="medicineInput" type="text" placeholder="Napa 500, Metformin..." />
+                <button type="submit">Explain</button>
+              </form>
+              <div id="medicineResult" class="result-box"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Report Upload</h2>
+              <input id="reportInput" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <div id="reportResult" class="result-box">
+                Upload a prescription, blood report, or X-ray image for simple Bangla explanation guidance.
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2>Offline Emergency Guide</h2>
+              <div id="offlineGuide" class="accordion-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="profileModal" class="modal">
+      <form method="dialog" id="profileForm" class="modal-card">
+        <div class="panel-header">
+          <h2>Profile</h2>
+          <button value="cancel" class="icon-btn" aria-label="Close">×</button>
+        </div>
+        <label>Name <input id="profileName" type="text" /></label>
+        <label>Age <input id="profileAge" type="number" min="0" /></label>
+        <label>Gender
+          <select id="profileGender">
+            <option value="">Prefer not to say</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Known conditions <input id="profileConditions" type="text" placeholder="Diabetes, hypertension..." /></label>
+        <button value="default" class="primary-btn">Save Profile</button>
+      </form>
+    </dialog>
+
+    <script src="js/data/diseases.js"></script>
+    <script src="js/data/staticHospitals.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/medicalAgent.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

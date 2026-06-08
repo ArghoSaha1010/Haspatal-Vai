@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Haspatal-Vai logo</title>
+  <desc id="desc">A heart and medical cross mark inside a rounded shield.</desc>
+  <rect width="120" height="120" rx="28" fill="#116b5f"/>
+  <path d="M60 101c-24-11-40-31-40-56V25l40-12 40 12v20c0 25-16 45-40 56Z" fill="#dff8ee"/>
+  <path d="M58 78 34 54c-8-8-3-24 10-24 7 0 12 4 14 9 2-5 7-9 14-9 13 0 18 16 10 24L58 78Z" fill="#e04f5f"/>
+  <path d="M55 45h10v11h11v10H65v11H55V66H44V56h11V45Z" fill="#fff"/>
+</svg>

@@ -1,0 +1,34 @@
+body.dark-theme {
+  color-scheme: dark;
+  --bg: #101817;
+  --surface: #182321;
+  --surface-2: #202d2a;
+  --text: #edf8f5;
+  --muted: #a4b9b3;
+  --line: #2d4640;
+  --primary: #65d6bb;
+  --primary-strong: #9be8d3;
+  --primary-soft: #193c35;
+  --accent: #f1aa58;
+  --danger: #ff6f7b;
+  --danger-soft: #3d1f24;
+  --warning: #ffd166;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+}
+
+body.dark-theme .sidebar {
+  background: #071210;
+}
+
+body.dark-theme .message.ai {
+  background: #17362f;
+}
+
+body.dark-theme .message.user {
+  color: #071210;
+}
+
+body.dark-theme .option-btn.selected,
+body.dark-theme .option-btn.selected:disabled {
+  color: #071210;
+}
